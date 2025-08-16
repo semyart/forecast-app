@@ -1,0 +1,37 @@
+@forward 'reset';
+@use '_mixins' as *;
+
+@include font-face('Geologica', '../fonts/Geologica-Regular', 400);
+@include font-face('Geologica', '../fonts/Geologica-Medium', 500);
+@include font-face('Geologica', '../fonts/Geologica-SemiBold', 600);
+@include font-face('Geologica', '../fonts/Geologica-Bold', 700);
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Geologica', sans-serif;
+}
+
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 1280px;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
