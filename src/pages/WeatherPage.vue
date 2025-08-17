@@ -46,11 +46,8 @@ const currentForecast = computed(
 </script>
 
 <style scoped lang="scss">
+.weather-block,
 .weather-header {
-  margin-bottom: 56px;
-}
-
-.weather-block {
   margin-bottom: 56px;
 }
 
@@ -73,5 +70,31 @@ const currentForecast = computed(
   font-size: 30px;
   line-height: 120%;
   color: $white-60;
+}
+
+@media (max-width: $screen-lg) {
+  .weather-block,
+  .weather-header {
+    margin-bottom: 36px;
+  }
+
+  .title-block {
+    margin-bottom: 24px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .weather-header {
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 20px;
+  }
 }
 </style>

@@ -154,4 +154,33 @@ const selectItem = (item: CitiesTypeValues) => {
     background-color: $white-20;
   }
 }
+
+@media (max-width: $screen-md) {
+  .select-btn,
+  .select-item,
+  .segment-button {
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+
+  .select {
+    width: 30%;
+  }
+
+  .select-list,
+  .select-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .weather-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .select {
+    width: 100%;
+  }
+}
 </style>

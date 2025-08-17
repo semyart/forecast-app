@@ -3,7 +3,7 @@
     <div class="day">
       {{ day }}
     </div>
-    <WeatherIcon :type="weather" />
+    <WeatherIcon :type="weather" class="weather-icon" />
     <div class="temperature">{{ temperature }}°</div>
   </div>
 </template>
@@ -41,5 +41,22 @@ defineProps<{
 
 .temperature {
   font-weight: 500;
+}
+
+@media (max-width: $screen-sm) {
+  .weather-day {
+    min-width: auto;
+    width: calc((100% - 20px) / 3);
+  }
+
+  .weather-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .temperature,
+  .day {
+    font-size: 16px;
+  }
 }
 </style>

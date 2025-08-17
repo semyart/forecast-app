@@ -4,7 +4,7 @@
       <h2 class="title">Погода в популярных городах</h2>
       <Tooltip>
         <template #trigger>
-          <div class="tooltip-btn"><IconQuestion /></div>
+          <div class="tooltip-btn"><IconQuestion class="tooltip-icon" /></div>
         </template>
         <template #content><div>Контент Тултипа</div></template>
       </Tooltip>
@@ -62,7 +62,7 @@ const { cities, currentCity, mappedForecast } = storeToRefs(useForecastStore());
 
 .cities {
   display: flex;
-  gap: 37px;
+  gap: 20px;
 }
 
 .city {
@@ -77,5 +77,49 @@ const { cities, currentCity, mappedForecast } = storeToRefs(useForecastStore());
   height: 36px;
   border-radius: 100px;
   background-color: $white-10;
+}
+
+@media (max-width: $screen-lg) {
+  .popular-cities-weather {
+    gap: 20px;
+  }
+
+  .cities {
+    flex-wrap: wrap;
+  }
+
+  .city {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .cities {
+    gap: 16px;
+  }
+
+  .city {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+
+  .title {
+    display: inline;
+    margin-right: 8px;
+    font-size: 24px;
+  }
+
+  .title-block {
+    display: inline-block;
+  }
+
+  .tooltip-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tooltip-icon {
+    width: 16px;
+    height: 16px;
+  }
 }
 </style>

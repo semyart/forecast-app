@@ -23,6 +23,13 @@ const { weekForecast } = defineProps<{
 <style scoped lang="scss">
 .weather-week {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
+}
+
+@media (max-width: $screen-sm) {
+  .weather-week {
+    gap: 10px;
+  }
 }
 </style>

@@ -6,7 +6,12 @@
     </div>
     <span class="temperature">{{ item.temperature }}°</span>
     <div class="weather-block">
-      <WeatherIcon :type="item.weatherType" :height="60" :width="60" />
+      <WeatherIcon
+        :type="item.weatherType"
+        class="weather-icon"
+        :height="60"
+        :width="60"
+      />
       <span class="weather">{{ weatherDisplayNames[item.weatherType] }}</span>
     </div>
 
@@ -71,5 +76,46 @@ defineProps<{
   font-size: 18px;
   line-height: 120%;
   min-width: 50px;
+}
+
+@media (max-width: $screen-xl) {
+  .temperature {
+    font-size: 36px;
+    min-width: auto;
+  }
+
+  .wind,
+  .humidity {
+    min-width: auto;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .weather-hour-item {
+    padding: 8px 0;
+  }
+
+  .weather-block {
+    min-width: auto;
+  }
+
+  .weather {
+    display: none;
+  }
+
+  .weather-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .temperature {
+    font-size: 30px;
+  }
+
+  .time-block {
+    font-size: 14px;
+    line-height: 100%;
+    min-width: 50px;
+  }
 }
 </style>

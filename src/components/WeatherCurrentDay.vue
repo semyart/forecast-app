@@ -1,7 +1,12 @@
 <template>
   <div class="weather-current-day">
     <div class="weather-detailed">
-      <WeatherIcon :width="180" :height="180" :type="currentWeather" />
+      <WeatherIcon
+        class="weather-icon"
+        :width="180"
+        :height="180"
+        :type="currentWeather"
+      />
       <span class="temperature">{{ currentTemperature }}°</span>
       <div class="info">
         <span>{{ weatherDisplayNames[currentWeather] }}</span>
@@ -66,5 +71,50 @@ defineProps<{
 
 .right-block {
   width: calc(648 / 1360 * 100%);
+}
+
+@media (max-width: $screen-xl) {
+  .temperature {
+    font-size: 60px;
+  }
+
+  .info {
+    font-size: 20px;
+  }
+
+  .weather-icon {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .weather-current-day {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .right-block {
+    width: 100%;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .weather-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .weather-detailed {
+    gap: 20px;
+  }
+
+  .temperature {
+    font-size: 50px;
+  }
+
+  .info {
+    font-size: 16px;
+  }
 }
 </style>

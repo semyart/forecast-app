@@ -86,4 +86,33 @@ defineProps<{
 .humidity {
   line-height: 120%;
 }
+
+@media (max-width: $screen-md) {
+  .weather-card {
+    padding: 20px 8px;
+  }
+
+  .city {
+    font-size: 20px;
+  }
+
+  .humidity {
+    font-size: 14px;
+  }
+
+  .temperature {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .city,
+  .weather {
+    font-size: 16px;
+  }
+
+  .humidity {
+    font-size: 12px;
+  }
+}
 </style>
